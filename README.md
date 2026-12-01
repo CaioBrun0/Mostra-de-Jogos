@@ -1,5 +1,5 @@
 [readme_md.md](https://github.com/user-attachments/files/35653463/readme_md.md)
-# 🎮 DE1-SoC | Mostra de Jogos & Coprocessadores Gráficos
+# 🎮 DE1-SoC | Mostra de Jogos do MI Sistemas Digitais turma 2 26.2
 
 Este repositório contém o código-fonte da *Landing Page* unificada da turma de **Laboratório de Sistemas Digitais (UEFS)**. O objetivo deste site é exibir os 4 projetos finais de hardware e software desenvolvidos na placa FPGA DE1-SoC.
 
@@ -67,4 +67,4 @@ Se quiser visualizar como o site ficou na sua máquina antes de abrir o PR, voc�
 3. Clique em **"Go Live"** no canto inferior direito do editor (na barra azul). O navegador abrirá a página automaticamente.
 
 ---
-*Desenvolvido em Feira de Santana - BA | Operação DE1-SoC © 2026*
+*Desenvolvido em Feira de Santana - BA 2026*
