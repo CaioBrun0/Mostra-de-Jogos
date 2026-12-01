@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DE1-SoC | Projetos de Engenharia</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
     <div class="cyber-grid"></div>
@@ -20,42 +23,51 @@
     </header>
 
     <main class="container">
-        
+
         <section class="intro-box">
             <h3>>> SOBRE A MOSTRA_</h3>
             <p>
-                Apresentação dos 4 projetos finais desenvolvidos na placa Altera Cyclone V (DE1-SoC). 
-                Cada equipa projetou o seu próprio hardware dedicado em Verilog (GPU) integrado a uma engine de jogos 
+                Apresentação dos 4 projetos finais desenvolvidos na placa Altera Cyclone V (DE1-SoC).
+                Cada equipe projetou o seu próprio hardware dedicado em Verilog (GPU) integrado a uma engine de jogos
                 a correr no processador HPS. Abaixo estão os detalhes, regras e implementações de cada jogo.
             </p>
         </section>
 
         <!-- ==========================================
-             PROJETO 1: CAIO / FELIPE (O SEU JOGO)
+             PROJETO 1: CAIO / FELIPE 
         =========================================== -->
         <article class="game-showcase">
             <div class="game-header">
                 <h2 class="game-title">BR-324: DEAD END</h2>
                 <span class="team-badge">Equipe 1</span>
             </div>
-            
+
             <div class="game-layout">
                 <div class="game-media">
-                    <!-- Aponta para a imagem real que já existe no seu repositório -->
-                    <img src="docs/evidencias/comparacao_jogo.png" alt="Gameplay BR-324: DEAD END" class="screenshot">
+                    <!-- Vídeo de demonstração do jogo -->
+                    <video class="screenshot" poster="docs/evidencias/comparacao_jogo.png" autoplay loop muted
+                        playsinline controls>
+                        <source src="docs/evidencias/gameplay_equipe1.mp4" type="video/mp4">
+                        O seu navegador não suporta a reprodução de vídeo.
+                    </video>
+
                     <div class="repo-link">
-                        <a href="https://github.com/felipeuefs/coprocessador_grafico_completo" target="_blank" class="cyber-btn-small">
+                        <a href="https://github.com/CaioBrun0/Mostra-de-Jogos.git" target="_blank"
+                            class="cyber-btn-small">
                             [ ACESSAR GITHUB ]
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="game-info">
                     <h3>> REGRAS DO JOGO</h3>
                     <p>
-                        Sobreviva ao apocalipse zumbi nas ruas de Feira de Santana! O jogador controla um detetive de rolagem lateral (side-scroller).
-                        <strong>Objetivo:</strong> Eliminar as ondas (waves) de zumbis que surgem. 
-                        <strong>Mecânicas:</strong> O jogador pode correr, saltar por cima de obstáculos (usando o sistema de gravidade e física) e disparar com a sua caçadeira, precisando de gerir o tempo de recarga (cooldown) entre os tiros.
+                        Sobreviva ao apocalipse zumbi nas ruas de Feira de Santana! O jogador controla um detetive de
+                        rolagem lateral (side-scroller).
+                        <strong>Objetivo:</strong> Eliminar as ondas (waves) de zumbis que surgem.
+                        <strong>Mecânicas:</strong> O jogador pode correr, saltar por cima de obstáculos (usando o
+                        sistema de gravidade e física) e disparar com seu rifle ou lança granadas, precisando de gerir o tempo de
+                        recarga (cooldown) entre os tiros.
                     </p>
 
                     <h3>> IMPLEMENTAÇÃO (C + Verilog)</h3>
@@ -63,9 +75,14 @@
                         A arquitetura do projeto foi dividida para otimizar o processamento:
                     </p>
                     <ul class="tech-list">
-                        <li><strong>Software (Modularizado):</strong> O loop do jogo corre no processador ARM via `main.c` e `src/*.c`, gerindo a máquina de estados, física, colisões (bounding boxes) e spawn de inimigos. Existe um backup monolítico funcional (`game.c`).</li>
-                        <li><strong>Hardware (FPGA):</strong> Coprocessador gráfico desenvolvido em Verilog com comunicação via Lightweight AXI. Renderiza fundos panorâmicos de 1600px truncados para ecrã, com buffer FIFO para garantir sincronia e evitar <em>flickering</em>.</li>
-                        <li><strong>Memória:</strong> Sprites indexados (8-bit) armazenados diretamente nos blocos de memória M10K da FPGA.</li>
+                        <li><strong>Software (Modularizado):</strong> O loop do jogo corre no processador ARM via
+                            `main.c` e `src/*.c`, gerindo a máquina de estados, física, colisões (bounding boxes) e
+                            spawn de inimigos. Existe um backup monolítico funcional (`game.c`).</li>
+                        <li><strong>Hardware (FPGA):</strong> Coprocessador gráfico desenvolvido em Verilog com
+                            comunicação via Lightweight AXI. Renderiza fundos panorâmicos de 1600px truncados para ecrã,
+                            com buffer FIFO para garantir sincronia e evitar <em>flickering</em>.</li>
+                        <li><strong>Memória:</strong> Sprites indexados (8-bit) armazenados diretamente nos blocos de
+                            memória M10K da FPGA.</li>
                     </ul>
                 </div>
             </div>
@@ -79,7 +96,7 @@
                 <h2 class="game-title">[NOME DO JOGO DA EQUIPE 2]</h2>
                 <span class="team-badge">Equipe 2</span>
             </div>
-            
+
             <div class="game-layout">
                 <div class="game-media">
                     <!-- A equipe 2 deve colocar a imagem deles na pasta e alterar o src aqui -->
@@ -90,16 +107,18 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="game-info">
                     <h3>> REGRAS DO JOGO</h3>
                     <p>
-                        [Equipe 2: Descrevam aqui o objetivo principal do jogo, o estilo (ex: Top-Down, Puzzle, Corrida), como os pontos são contados e o que o jogador deve evitar.]
+                        [Equipe 2: Descrevam aqui o objetivo principal do jogo, o estilo (ex: Top-Down, Puzzle,
+                        Corrida), como os pontos são contados e o que o jogador deve evitar.]
                     </p>
 
                     <h3>> IMPLEMENTAÇÃO (C + Verilog)</h3>
                     <p>
-                        [Equipe 2: Descrevam brevemente como dividiram as tarefas. Ex: Como os inputs do controle chegam ao HPS, que tipo de memória usaram na FPGA e qual a maior dificuldade resolvida no Verilog.]
+                        [Equipe 2: Descrevam brevemente como dividiram as tarefas. Ex: Como os inputs do controle chegam
+                        ao HPS, que tipo de memória usaram na FPGA e qual a maior dificuldade resolvida no Verilog.]
                     </p>
                     <ul class="tech-list">
                         <li>[Destaque Técnico 1: Ex: Uso de SDRAM]</li>
@@ -118,7 +137,7 @@
                 <h2 class="game-title">[NOME DO JOGO DA EQUIPE 3]</h2>
                 <span class="team-badge">Equipe 3</span>
             </div>
-            
+
             <div class="game-layout">
                 <div class="game-media">
                     <img src="placeholder_equipe3.png" alt="Screenshot Jogo 3" class="screenshot">
@@ -126,7 +145,7 @@
                         <a href="#" target="_blank" class="cyber-btn-small">[ ACESSAR GITHUB ]</a>
                     </div>
                 </div>
-                
+
                 <div class="game-info">
                     <h3>> REGRAS DO JOGO</h3>
                     <p>[Equipe 3: Insira a descrição, história e controles do jogo aqui.]</p>
@@ -148,7 +167,7 @@
                 <h2 class="game-title">[NOME DO JOGO DA EQUIPE 4]</h2>
                 <span class="team-badge">Equipe 4</span>
             </div>
-            
+
             <div class="game-layout">
                 <div class="game-media">
                     <img src="placeholder_equipe4.png" alt="Screenshot Jogo 4" class="screenshot">
@@ -156,7 +175,7 @@
                         <a href="#" target="_blank" class="cyber-btn-small">[ ACESSAR GITHUB ]</a>
                     </div>
                 </div>
-                
+
                 <div class="game-info">
                     <h3>> REGRAS DO JOGO</h3>
                     <p>[Equipe 4: Insira a descrição, história e controles do jogo aqui.]</p>
@@ -173,8 +192,9 @@
     </main>
 
     <footer>
-        <p>Desenvolvido em Feira de Santana - BA | Operação DE1-SoC &copy; 2026</p>
+        <p>Desenvolvido em Feira de Santana - BA | Caio Bruno Oliveira 2026</p>
     </footer>
 
 </body>
+
 </html>
