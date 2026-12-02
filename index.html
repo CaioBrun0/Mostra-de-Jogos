@@ -88,42 +88,61 @@
             </div>
         </article>
 
-        <!-- ==========================================
-             PROJETO 2: [COLEGAS]
+<!-- ==========================================
+             PROJETO 2: DAVI / PEDRO HAYWANON / PEDRO LORDELO
         =========================================== -->
         <article class="game-showcase">
             <div class="game-header">
-                <h2 class="game-title">[NOME DO JOGO DA EQUIPE 2]</h2>
+                <h2 class="game-title">RUMO AO DIPLOMA</h2>
                 <span class="team-badge">Equipe 2</span>
             </div>
 
             <div class="game-layout">
                 <div class="game-media">
-                    <!-- A equipe 2 deve colocar a imagem deles na pasta e alterar o src aqui -->
-                    <img src="placeholder_equipe2.png" alt="Screenshot Jogo 2" class="screenshot">
+                    <!-- Vídeo de demonstração da Equipe 2 -->
+                    <video controls class="screenshot">
+                        <source src="docs/evidencias/gameplay_equipe2.mp4" type="video/mp4">
+                        Seu navegador não suporta a reprodução deste vídeo.
+                    </video>
                     <div class="repo-link">
-                        <a href="#" target="_blank" class="cyber-btn-small">
+                        <a href="https://github.com/pkruschewsky/PBL-SD/tree/main/PBL3" target="_blank" class="cyber-btn-small">
                             [ ACESSAR GITHUB ]
                         </a>
                     </div>
                 </div>
 
                 <div class="game-info">
-                    <h3>> REGRAS DO JOGO</h3>
+                    <h3><span class="cyber-accent">></span> REGRAS DO JOGO</h3>
                     <p>
-                        [Equipe 2: Descrevam aqui o objetivo principal do jogo, o estilo (ex: Top-Down, Puzzle,
-                        Corrida), como os pontos são contados e o que o jogador deve evitar.]
+                        Sobreviva ao semestre e conquiste o diploma! Rumo ao Diploma é um jogo de plataforma
+                        em tela única, no estilo arcade. <strong>Objetivo:</strong> subir a torre pelas escadas
+                        e pegar o diploma; quem conclui o 10º semestre se forma. <strong>Mecânicas:</strong>
+                        o professor arremessa peças de hardware que rolam pelas vigas. O aluno pode pular por
+                        cima delas (100 pts) ou desmontá-las com um clique do mouse (300 pts). Na caixa de
+                        componentes, 3 peças iguais encostadas somem e rendem pontos em cadeia.
+                        <strong>Cuidado:</strong> ser atingido custa uma vida, e se a caixa lotar, é reprovação.
                     </p>
 
-                    <h3>> IMPLEMENTAÇÃO (C + Verilog)</h3>
+                    <h3><span class="cyber-accent">></span> IMPLEMENTAÇÃO (C + Verilog)</h3>
                     <p>
-                        [Equipe 2: Descrevam brevemente como dividiram as tarefas. Ex: Como os inputs do controle chegam
-                        ao HPS, que tipo de memória usaram na FPGA e qual a maior dificuldade resolvida no Verilog.]
+                        O sistema foi dividido em três camadas, cada uma falando só com a de baixo: o jogo em C,
+                        o driver em Assembly ARM e o coprocessador gráfico na FPGA. O teclado e o mouse USB são lidos
+                        diretamente de <code>/dev/input</code> no Linux do HPS, cada um em sua própria thread, e o jogo
+                        copia as entradas a cada quadro. A cena só chega à FPGA pelo driver, que monta as instruções da
+                        nossa ISA e as entrega pela ponte Lightweight, com handshake valid/ack.
                     </p>
                     <ul class="tech-list">
-                        <li>[Destaque Técnico 1: Ex: Uso de SDRAM]</li>
-                        <li>[Destaque Técnico 2: Ex: Renderização de Mapa por Tiles]</li>
-                        <li>[Destaque Técnico 3: Ex: IA dos inimigos]</li>
+                        <li><strong>Software (C + Assembly):</strong> máquina de estados com abertura, menu, partida,
+                            pausa e fim de jogo. O ritmo vem da instrução WAITV, que segura a fila até o próximo quadro
+                            de vídeo, e só o que muda de um quadro para o outro é reenviado ao coprocessador.</li>
+                        <li><strong>Hardware e Memória (FPGA):</strong> coprocessador em Verilog com fila de 32
+                            instruções, unidade de controle multiciclo e três camadas gráficas: fundo em tiles,
+                            32 sprites e 32 polígonos. Os blocos M10K guardam as ROMs de tiles e de sprites, a RAM do
+                            mapa de fundo e um framebuffer duplo de 320×240 para os polígonos.</li>
+                        <li><strong>Maior desafio:</strong> o jogo precisava de 32 polígonos ao mesmo tempo, e no
+                            Problema 2 cada polígono tinha seu próprio rasterizador, o que não cabia na FPGA. A solução
+                            foi um único rasterizador que desenha todos em um framebuffer duplo, trocado no vblank.
+                            O uso de blocos DSP caiu de 12 para 3, sem mudar nenhuma instrução da ISA.</li>
                     </ul>
                 </div>
             </div>
